@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #fafafa;
+    font-family: "Times New Roman", serif;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+/* --------------------------
+   GAME SECTION
+---------------------------*/
+#gameSection {
+    text-align: center;
+    padding: 20px;
+}
+
+#raceTrack {
+    margin: 40px auto;
+    width: 90%;
+    height: 140px;
+    background: #444;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.road-line {
+    width: 100%;
+    height: 4px;
+    background: white;
+    position: absolute;
+    top: 68px;
+    opacity: 0.6;
+}
+
+.car {
+    position: absolute;
+    width: 90px;
+    top: 20px;
+    left: 0;
+}
+
+#redCar { top: 80px; }
+
+/* Next button */
+.btn-main {
+    margin-top: 20px;
+    background: #d14b86;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+}
+
+/* --------------------------
+   MESSAGE PAGES
+---------------------------*/
+.page {
+    display: none;
+    padding: 30px;
+    text-align: center;
+    min-height: 100vh;
+    background: black;
+    color: #fff;
+}
+
+.glow {
+    text-shadow: 0 0 8px #ff008c, 0 0 15px #ff008c;
+}
+
+.messageBox {
+    margin: 40px auto;
+    padding: 20px 30px;
+    max-width: 600px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    color: #eee;
+    font-size: 20px;
+    line-height: 1.6;
+    box-shadow: 0 0 25px #ff008c30;
+}
+
+/* Fade animation */
+.fadeIn {
+    animation: fade 0.8s ease forwards;
+}
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==============================
+        GAME SECTION
+=============================== -->
+
+<div id="gameSection">
+
+    <h3>Plz Place A Bet Of $1 😭</h3>
+
+    <label><input type="radio" name="car" value="blue"> Blue Car</label>
+    <label style="margin-left: 20px;"><input type="radio" name="car" value="red"> Red Car</label>
+
+    <br><br>
+
+    <img src="https://res.cloudinary.com/d3lrsu65ml/image/upload/v1480193366/raceFlag_wkd1wc.png"
+         id="raceButton" style="width:60px; cursor:pointer" />
+
+    <div id="raceTrack">
+        <div class="road-line"></div>
+
+        <img src="https://res.cloudinary.com/d3lrsu65ml/image/upload/v1480193367/CarBlue_xyn4y7.png"
+             id="blueCar" class="car">
+
+        <img src="https://res.cloudinary.com/d3lrsu65ml/image/upload/v1480193367/CarRed_emeska.png"
+             id="redCar" class="car">
+    </div>
+
+    <h3 id="resultText" hidden></h3>
+
+    <button id="nextButton" class="btn-main" style="display:none;">Next →</button>
+
+</div>
+
+<!-- ==============================
+         WIN PAGE
+=============================== -->
+
+<div id="winPage" class="page">
+    <h1 class="glow fadeIn">🎉 You Won! 🎉</h1>
+
+    <div class="messageBox fadeIn">
+        you actually WON??  
+        proud of you bruh 😎💗<br><br>
+        see… sometimes life DOES agree with you.<br><br>
+        keep going —  
+        you’re capable of far more than you think.<br><br>
+        now go enjoy this victory,  
+        even if it was pure luck 🤣💗
+    </div>
+
+    <!-- NEW NEXT BUTTON -->
+    <button id="toFinal1" class="btn-main">Next →</button>
+</div>
+
+<!-- ==============================
+         LOSE PAGE
+=============================== -->
+
+<div id="losePage" class="page">
+    <h1 class="glow fadeIn">💀 You Lost 💀</h1>
+
+    <div class="messageBox fadeIn">
+        you lost…  
+        give my <b>$1</b> back idiot 😭💗<br><br>
+        but come here —  
+        I’ll still comfort you,  
+        even though your luck clearly hates you today 💀💗<br><br>
+        losing is part of winning too…  
+        except this time you just… lost ☠️  
+    </div>
+
+    <!-- NEW NEXT BUTTON -->
+    <button id="toFinal2" class="btn-main">Next →</button>
+</div>
+
+<!-- ==============================
+        FINAL MISSIVE PAGE
+=============================== -->
+
+<div id="finalPage" class="page">
+
+    <h1 class="glow fadeIn">✨ a small missive — for you ✨</h1>
+
+    <div class="messageBox fadeIn">
+        hey… breathe for a second.<br><br>
+
+        the year was long,  
+        messy, heavy, strange —  
+        but you still showed up.<br><br>
+
+        your hard work,  
+        your effort,  
+        your resilience,  
+        your quiet bravery —  
+        none of it went unnoticed.<br><br>
+
+        you carried more than you ever admitted,  
+        survived things you don’t talk about,  
+        and still kept moving forward.<br><br>
+
+        I’m proud of you —  
+        not for being perfect,  
+        but for being you.<br><br>
+
+        next year isn’t something to fear.  
+        it’s something you’re ready for.  
+        and no matter what comes,  
+        you’re not doing this alone.<br><br>
+
+        you’re stronger than this year,  
+        softer than your scars,  
+        and braver than your doubts.<br><br>
+
+        you’ve got this.  
+        and I’ve got you.  
+    </div>
+
+</div>
+
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+
+<script>
+// GAME LOGIC
+$("#raceButton").on("click", function () {
+    const bet = $("input[name='car']:checked").val();
+
+    if (!bet) {
+        alert("Choose a car first 😭");
+        return;
+    }
+
+    let blueDist = Math.random() * 600 + 200;
+    let redDist  = Math.random() * 600 + 200;
+
+    $("#blueCar").animate({ left: blueDist }, 2000);
+    $("#redCar").animate({ left: redDist }, 2000, function () {
+
+        let winner = blueDist > redDist ? "blue" : "red";
+
+        $("#resultText").show();
+
+        if (winner === bet) {
+            $("#resultText").text("YOU WON!");
+            $("#nextButton").attr("data-result", "win");
+        } else {
+            $("#resultText").text("YOU LOST!");
+            $("#nextButton").attr("data-result", "lose");
+        }
+
+        $("#nextButton").fadeIn();
+    });
+});
+
+// Go to win/lose pages
+$("#nextButton").on("click", function () {
+    $("#gameSection").fadeOut();
+
+    let result = $(this).attr("data-result");
+
+    if (result === "win") {
+        $("#winPage").fadeIn();
+        document.body.style.background = "#000";
+    } else {
+        $("#losePage").fadeIn();
+        document.body.style.background = "#000";
+    }
+});
+
+// Final page (after win)
+$("#toFinal1").on("click", function () {
+    $("#winPage").fadeOut(function () {
+        $("#finalPage").fadeIn();
+    });
+});
+
+// Final page (after lose)
+$("#toFinal2").on("click", function () {
+    $("#losePage").fadeOut(function () {
+        $("#finalPage").fadeIn();
+    });
+});
+</script>
+
+</body>
+</html>
